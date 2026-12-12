@@ -1,0 +1,280 @@
+{
+  "historical_full_runs": {
+    "n": 500,
+    "correct": {
+      "repeat1": 418,
+      "repeat2": 418,
+      "precision": 423,
+      "w1": 413
+    },
+    "vs_precision": {
+      "repeat1": {
+        "both_right": 404,
+        "gain": 19,
+        "loss": 14,
+        "both_wrong": 63
+      },
+      "repeat2": {
+        "both_right": 403,
+        "gain": 20,
+        "loss": 15,
+        "both_wrong": 62
+      },
+      "w1": {
+        "both_right": 387,
+        "gain": 36,
+        "loss": 26,
+        "both_wrong": 51
+      }
+    },
+    "repeat1_to_repeat2": {
+      "both_right": 408,
+      "gain": 10,
+      "loss": 10,
+      "both_wrong": 72
+    }
+  },
+  "november_27": {
+    "identity_review": {
+      "selected": 60,
+      "scored_correct": 49,
+      "source_label_counts": {
+        "no": 54,
+        "yes": 4,
+        "ambiguous": 2
+      },
+      "frozen_correct_by_source_label": {
+        "no": 44,
+        "yes": 4,
+        "ambiguous": 1
+      },
+      "visible_targeted_error_primary": 0
+    },
+    "ecb_plus": {
+      "dev_triples": 859,
+      "online_correct": {
+        "action17": 800,
+        "absolute17": 802,
+        "paired17": 800,
+        "action31": 802,
+        "absolute31": 802,
+        "paired31": 802,
+        "action47": 802,
+        "absolute47": 802,
+        "paired47": 802
+      },
+      "detection": {
+        "detector": {
+          "sentences": 346,
+          "predictions": 1140,
+          "mentions": 1245,
+          "matched": 891,
+          "multitoken_gold": 113,
+          "applicable": 254,
+          "current_detected": 176,
+          "found": 136,
+          "found_uncapped": 143
+        },
+        "span": {
+          "sentences": 346,
+          "predictions": 1132,
+          "mentions": 1245,
+          "matched": 921,
+          "multitoken_gold": 113,
+          "applicable": 254,
+          "current_detected": 179,
+          "found": 140,
+          "found_uncapped": 148
+        }
+      }
+    },
+    "calendar": {
+      "current": [
+        [
+          2402,
+          57,
+          0,
+          170
+        ],
+        [
+          60,
+          793,
+          13,
+          172
+        ],
+        [
+          3,
+          2,
+          458,
+          17
+        ],
+        [
+          369,
+          523,
+          137,
+          8160
+        ]
+      ],
+      "prefix": [
+        [
+          2385,
+          67,
+          0,
+          177
+        ],
+        [
+          59,
+          876,
+          9,
+          94
+        ],
+        [
+          5,
+          4,
+          449,
+          22
+        ],
+        [
+          324,
+          211,
+          106,
+          8548
+        ]
+      ],
+      "labels": [
+        "create",
+        "update",
+        "delete",
+        "other"
+      ],
+      "paired_macro_f1_interval_95": [
+        0.03923741,
+        0.05440037
+      ]
+    },
+    "authored_panels": [
+      {
+        "study": "paid",
+        "provider": "openai",
+        "cases": 32,
+        "families": 16,
+        "requests": 160,
+        "correct": {
+          "raw": 30,
+          "fact": 29,
+          "event": 30
+        }
+      },
+      {
+        "study": "paid",
+        "provider": "sarvam",
+        "cases": 32,
+        "families": 16,
+        "requests": 160,
+        "correct": {
+          "raw": 28,
+          "fact": 29,
+          "event": 11
+        }
+      },
+      {
+        "study": "source_repair",
+        "provider": "sarvam",
+        "cases": 24,
+        "families": 12,
+        "requests": 192,
+        "correct": {
+          "raw": 23,
+          "event": 15,
+          "event_recent": 16,
+          "event_ranked": 22,
+          "source": 16,
+          "fact_ranked": 23
+        }
+      }
+    ],
+    "source_selection": {
+      "all": {
+        "cases": 500,
+        "changed_vs_joint": 270,
+        "vs_baseline": {
+          "gained_source": 40,
+          "lost_source": 0
+        },
+        "vs_joint": {
+          "gained_source": 21,
+          "lost_source": 5
+        }
+      },
+      "misses": {
+        "cases": 77,
+        "changed_vs_joint": 47,
+        "vs_baseline": {
+          "gained_source": 17,
+          "lost_source": 0
+        },
+        "vs_joint": {
+          "gained_source": 11,
+          "lost_source": 1
+        }
+      },
+      "historical_correct": {
+        "cases": 423,
+        "changed_vs_joint": 223,
+        "vs_baseline": {
+          "gained_source": 23,
+          "lost_source": 0
+        },
+        "vs_joint": {
+          "gained_source": 10,
+          "lost_source": 4
+        }
+      },
+      "review": {
+        "cases": 20,
+        "necessary_fact": 1,
+        "unsupported": 1,
+        "necessary_fact_minimum": 5,
+        "decision": "STOP_BEFORE_ANSWER_RUN"
+      },
+      "appended_turns": 1516
+    }
+  },
+  "december_05": {
+    "calls": 96,
+    "reader": "gpt-5.6-luna",
+    "judge": "gpt-5.6-terra",
+    "qa": {
+      "cases": 8,
+      "arms_in_bit_order": [
+        "ordinary",
+        "matched_lexical",
+        "witness"
+      ],
+      "outcome_patterns": {
+        "000": 1,
+        "001": 2,
+        "010": 1,
+        "101": 1,
+        "111": 3
+      },
+      "correct": {
+        "ordinary": 4,
+        "witness": 6,
+        "matched_lexical": 4
+      }
+    },
+    "authored_prices": {
+      "cases": 24,
+      "families": 6,
+      "correct": {
+        "raw": 24,
+        "instruction": 24
+      },
+      "all_four_correct": {
+        "raw": 6,
+        "instruction": 6
+      }
+    }
+  }
+}
