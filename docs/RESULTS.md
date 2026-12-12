@@ -1,6 +1,14 @@
 # English benchmark results and history
 
-Historical rows below come from benchmark artifacts; the newer September 2026
+**December 5, 2026 · Last full result remains 423/500 (84.6%) once.**
+The [November and December studies](results/ENGLISH_RESEARCH_2026-12-05.md)
+tested event writing, source selection and counting. The ordinary and BM25
+conditions each got 4/8 in a small selected diagnostic. Luna got 6/8 with excerpts chosen by a reviewer
+who had source session hints. No new full run was performed.
+[Aggregate counts](results/english-2026-12-05.json) include the paired wins
+and losses from the historical runs.
+
+Historical rows below come from benchmark artifacts. The September 2026
 run receipts are summarized in the project's long-running evaluation record.
 Results from different corpus, retrieval and answer configurations are not
 one-variable comparisons. Columns that matter for comparability:
@@ -17,7 +25,7 @@ one-variable comparisons. Columns that matter for comparability:
 - **Answerer / Judge**: the judge is frozen (GPT-4o, the benchmark's
   official per-type prompts) in every row. We never tune the judge.
 
-## Latest measured English state (October 4, 2026)
+## Full runs and grading comparison through October 4, 2026
 
 **Forward policy update:** GPT-4o-family inference is retired from new runs. Historical grades remain unchanged. The completed provisional Terra bridge regrades the same saved answers at 425/500, with 484/500 grade agreement and zero answer changes. This is not an architecture or answer-quality gain; [bridge evidence](results/terra-bridge-2026-10-04.json) preserves disagreements and assistant-review limits. See the [Luna foundation and evaluation migration](ENGLISH_LUNA_FOUNDATION_2026-10-04.md). Current multilingual studies have a separate [Sarvam research index](SARVAM_RESEARCH.md); their numbers are not English benchmark scores.
 
@@ -62,8 +70,9 @@ an upper bound on future systems or the 500-question population.
 
 ## Retrieval recall, published beside accuracy (the pairing nobody shows)
 
-Same system, same 500 questions, same retrieval stack as every number
-above (artifact `recall_at_k_results.json`):
+The following historical retrieval study used 500 questions and the
+retriever specified below (artifact `recall_at_k_results.json`). The later
+precision run used a different retrieval configuration.
 
 | Metric | @1 | @5 | @10 | @15 |
 |---|---|---|---|---|

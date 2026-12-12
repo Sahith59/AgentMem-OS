@@ -1,5 +1,7 @@
 # The English Baseline: 63.3% to 80.0% on LongMemEval, With Every Step Logged
 
+> This page records the earlier 80.0% series. See [English results](RESULTS.md) for the subsequent 423/500 run and [later diagnostics](results/ENGLISH_RESEARCH_2026-12-05.md) for the November and December tests.
+
 This document is the full story of AgentMem OS's benchmark campaign on
 [LongMemEval](https://arxiv.org/abs/2410.10813), the hardest widely used
 long-term memory benchmark. It exists because most memory vendors publish one
