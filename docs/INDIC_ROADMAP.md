@@ -1,6 +1,6 @@
 # Indic memory research roadmap
 
-Updated October 13, 2026. This is an evidence-first research direction, not a claim that a multilingual memory product is ready. The [current Sarvam research index](SARVAM_RESEARCH.md) links actual experiments, failures and the next comparison. The [older roadmap](history/INDIC_ROADMAP_BEFORE_2026-10-11.md) is preserved as history; its universal competitor and first-invention claims were not established and are withdrawn.
+Updated November 25, 2026. This is an evidence-first research direction, not a claim that a multilingual memory product is ready. The [current Sarvam research index](SARVAM_RESEARCH.md) links actual experiments, failures and the next comparison. The [older roadmap](history/INDIC_ROADMAP_BEFORE_2026-10-11.md) is preserved as history; its universal competitor and first-invention claims were not established and are withdrawn.
 
 ## Scope and product gate
 
@@ -22,7 +22,7 @@ The English record remains historical 423/500 once under its original judge; pro
 
 ## Sequence
 
-1. Native confirmation, one-case recovery and the720-call source-interpretation comparison are complete. The latest candidate fails reliability checks; next specify a question-specific evidence contract offline before any new paid comparison.
+1. The [480-report refresh](SARVAM_RESEARCH.md) followed the October comparison. Both profiles still made source and condition errors. Next implement the proposed offline comparator for customer requests, confirmed state and action receipts. Use fresh scheduling and delivery workflows.
 2. Establish a strong ordinary-storage baseline, then investigate persistent, cross-session and cross-language evidence failures with newly reviewed cases. Do not assume a failure in advance.
 3. Select the smallest product component only if it fixes a reproduced residual problem and improves an observable workflow outcome.
 4. Publish a reviewed multilingual benchmark and matched baselines; expand language and domain coverage in measured stages.
@@ -37,6 +37,6 @@ The corrected 240-episode comparison found a fixed-model base105B reporting gain
 
 A separate two-call recovery diagnostic subsequently produced a correct final report in both original variants for the sole capped English case, with no repeated action. The old v3 scores/gate and blocked108-call proposal stay unchanged. This removes one observed reporting failure; it does not establish persistence as the remaining cause. The subsequently completed all240-history source-interpretation comparison is described below. [Recovery result and next step](../benchmarks/audits/sarvam-capped-recovery-2026-10-13/REPORT.md).
 
-## Latest source-interpretation decision
+## October source-interpretation decision
 
 The720-call comparison measured base104→105/120 and Conversations96→103/120 date-plus-clarification versus chronology, but failed predeclared reliability checks: more false abstentions on both models and worse status reporting/coverage. No candidate promotion or novel memory claim. Stop blanket prose removal; next investigate question-specific source interpretation against strong ordinary controls, with actual compute and fresh-case evidence. The historical English score is unchanged. [Report](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/REPORT.md) and [next proposal](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/NEXT_STEP.md).
