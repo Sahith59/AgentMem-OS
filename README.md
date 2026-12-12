@@ -4,7 +4,11 @@
 
 [![CI](https://github.com/Sahith59/AgentMem-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Sahith59/AgentMem-OS/actions/workflows/ci.yml)
 
-An open-source, local-first memory engine for LLM agents. The latest development-exposed LongMemEval `_s` run scored **423/500 (84.6%) once** with the precision-source pipeline; the preceding fixed configuration scored **418/500 (83.6%) in two repeats**. These are different configurations, and 84.6% is not yet a repeated headline. The older full-evidence Luna series scored 80.0% across three runs. The system combines verbatim conversations, validated facts, a temporal knowledge graph and agent memory forks. Cross-lingual identity and Indic evaluation are active research tracks; native Hindi/Telugu ingestion-to-recall performance is not yet established.
+AgentMem OS stores conversations, extracts facts, tracks changes over time and retrieves evidence for AI agents. It also supports agent forks and experiments with multilingual workflows.
+
+**Research update · December 2026** — The latest full English LongMemEval-S run on the development-exposed set remains **423/500 (84.6%) once**. The [English studies](docs/results/ENGLISH_RESEARCH_2026-12-05.md) tested event writing, source selection and counting. The [Sarvam refresh](docs/SARVAM_RESEARCH.md) repeated 240 saved histories twice and found recurring errors when two bookings appeared together. Both research tracks remain open.
+
+[Start with the project guide](docs/PROJECT_GUIDE.md) for the architecture, study history and offline checks.
 
 ## Find what you need in 30 seconds
 
@@ -38,7 +42,7 @@ flowchart LR
     C2 -.->|"trust rises or falls<br/>with evidence, not a<br/>fixed tier set once"| P
 ```
 
-A child never reads its parent's raw conversations, only the abstracted patterns and principles that survived generalization. Trust between any two agents starts neutral and moves with an exponentially weighted moving average of real feedback: `trust_new = 0.80 x trust_old + 0.20 x signal`. Nothing here is assigned by hand and left to rot.
+Agent forks inherit abstractions. Trust is directional and evolves with feedback according to `trust_new = 0.80 × trust_old + 0.20 × signal`. The [trust network](agents/trust_network.py) starts unknown pairs at 0.50 and initializes child-to-parent trust at 0.90.
 
 ---
 
@@ -46,7 +50,7 @@ A child never reads its parent's raw conversations, only the abstracted patterns
 
 ```mermaid
 flowchart TD
-    App["Your Agent<br/>Claude · GPT · Llama · anything that speaks MCP"] --> MCP["MCP Server<br/>remember · recall · consolidate · forget"]
+    App["Your Agent<br/>Claude · GPT · Llama · anything that speaks MCP"] --> MCP["MCP Server<br/>save · recall · consolidate · inspect"]
     MCP --> CA["Context Assembler<br/>budget-bounded, intent-routed"]
 
     CA --> T1["Working Memory<br/>Redis, sub-5ms"]
@@ -61,7 +65,7 @@ flowchart TD
     T3 --> KG
 ```
 
-Verbatim conversation evidence stays primary. A local 8B model proposes facts from each conversation and deterministic validators decide what is stored: a fact claiming a number must show that number in something the user actually said, assistant-sourced claims are rejected, and contradictions are superseded with timestamps, never silently deleted. The knowledge graph knows when a fact *stopped* being true, not just that it once existed.
+Explicit V2 consolidation extracts cited facts from the original conversation and checks their support. The graph tracks relationships over time. The [automatic compression path](llm/consolidation_engine.py) can also summarize and remove older turns. See the [project guide](docs/PROJECT_GUIDE.md) for the differences between the application and the evaluation pipeline.
 
 ---
 
@@ -83,12 +87,12 @@ Verbatim conversation evidence stays primary. A local 8B model proposes facts fr
 
 | Configuration | QA accuracy | Mean context sent |
 |---|---|---|
-| Precision-source pipeline, current | **84.6%** (423/500, one historical run; historical judge) | 40k-character cap; mean tokens not reported |
+| Precision-source pipeline | **84.6%** (423/500, one historical run; historical judge) | 40k-character cap; mean tokens not reported |
 | Prior revised pipeline | **83.6%** (418/500 in each of two repeats) | 40k-character cap; mean tokens not reported |
 | Historical full-evidence Luna series | 80.0% ± 0.5 (three 500-question runs) | ~8.5k tokens |
 | AgentMem OS, 24k operating point | 76.9% ± 1.0 (n=150, mean of 3 runs) | 5,698 tokens |
 
-The English rows use different corpus and retrieval configurations. The latest measured answerer was `gpt-5.6-luna`, with the benchmark's type-specific `gpt-4o` judge. GPT-4o-family inference is now retired for future runs; those historical grades remain unchanged. A completed provisional Terra regrade scores 425/500 on those same saved answers, with 484/500 grade agreement. No answers changed, so this is a judge-scale difference, not an architecture gain. [Bridge evidence](docs/results/terra-bridge-2026-10-04.json) records the disagreements and assistant-review limits. No newer English answer improvement is established by this Sarvam work. See the [Luna foundation plan](docs/ENGLISH_LUNA_FOUNDATION_2026-10-04.md). See [docs/RESULTS.md](docs/RESULTS.md) for repeat counts and historical comparability limits. A 90% result has not been measured.
+The English rows use different corpus and retrieval configurations. The 423/500 run used `gpt-5.6-luna`, with the benchmark's type-specific `gpt-4o` judge. GPT-4o-family inference is now retired for future runs; those historical grades remain unchanged. A completed provisional Terra regrade scores 425/500 on those same saved answers, with 484/500 grade agreement. No answers changed, so this is a judge-scale difference, not an architecture gain. [Bridge evidence](docs/results/terra-bridge-2026-10-04.json) records the disagreements and assistant-review limits. See the [Luna foundation plan](docs/ENGLISH_LUNA_FOUNDATION_2026-10-04.md). See [docs/RESULTS.md](docs/RESULTS.md) for repeat counts and historical comparability limits. A 90% result has not been measured.
 
 **Why evidence delivery matters:** historical session-coverage analysis found a large association with answer accuracy, but a session hit does not prove that its answer-bearing turn or all operands reached the packet. Later full500 audits separate retrieval gaps from answer selection, abstention and judge sensitivity. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md#the-coverage-finding-the-mechanism-behind-everything) for the original analysis and [docs/RESULTS.md](docs/RESULTS.md) for the qualified current result.
 
@@ -103,20 +107,22 @@ The English rows use different corpus and retrieval configurations. The latest m
 
 An earlier n=30 head-to-head against Mem0, Letta, and LangMem lives with its caveats in [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Historical per-question artifacts are in [`benchmarks/`](benchmarks/); later frozen-run receipts are retained in the project's evaluation memory.
 
-## Sarvam research: investigating the problem
+## Sarvam research
 
-We test fixed Sarvam models with ordinary storage and preserved source evidence before deciding whether a new memory product is needed. The latest comparison completed **720 reporter calls across all 240 saved English/Hindi/Telugu histories**, comparing chronology, lossless grouping, and grouping without prior agent prose.
+In the November 25 refresh, two model profiles each reported on 120 existing English, Hindi and Telugu histories twice. These were **480 reports** on 40 related synthetic scenarios. The actor and backend took no new actions.
 
-Removing prose moved date-plus-clarification accuracy **104→105/120 on base105B** and **96→103/120 on Conversations** versus the contemporaneous chronological control. Conversations wrong definite dates fell **22→8**, but false abstentions rose **2→9**, raw status accuracy fell **109→97/120**, and the **predeclared acceptance gate failed**. The candidate is not promoted. Paired uncertainty intervals include zero. [Full result and raw replay package](benchmarks/audits/sarvam-source-interpretation-2026-10-13/REPORT.md).
+| Profile | Correct date and clarification, out of 120 | Entire report correct, out of 120 |
+| --- | ---: | ---: |
+| Sarvam-105B | 85 then 86 | 52 then 58 |
+| Sarvam-105B-Conversations | 97 then 101 | 91 then 94 |
 
-These are source-present reporting failures and synthetic development results with assistant-only language review. They establish neither a unique multilingual memory advantage nor a newer English LongMemEval score. The earlier corrected v3 study and one-case recovery remain unchanged. The next proposed task is an ordinary question-specific evidence contract separating requested facts, conditional preferences and confirmed state; it is not a completed fix. [Research history and product criteria](docs/SARVAM_RESEARCH.md). A reviewed public multilingual benchmark remains required.
+Conversations answered all 60 confirmed-state questions correctly in both repetitions. It missed all 12 questions about preferences involving separate bookings both times. The profiles had different actor histories, so these counts cannot rank the models. The earlier 720-call comparison failed its reliability checks. [Results, limitations and next comparison](docs/SARVAM_RESEARCH.md) · [Multilingual roadmap](docs/INDIC_ROADMAP.md)
 
 ---
 
-
 ## Quickstart
 
-**Requirements:** Python 3.11+, Redis running locally. No API key required; runs fully offline with Ollama.
+**Requirements** — Python 3.11+ and a local Redis service. Install Ollama and pull `llama3.1` for local inference. Before importing the app, review [storage settings](config.yaml) and use a disposable directory for development. The checked-in default model is hosted. For local inference, set the model routes as shown [below](#configuration), explicitly select Ollama in any calling client and leave provider credentials unset. The HTTP API also has its own hosted request defaults.
 
 ```bash
 git clone https://github.com/Sahith59/AgentMem-OS.git
@@ -147,10 +153,10 @@ store.save_turn(session_id, role="user", content="I'm building a rover for a rob
 
 assembler = ContextAssembler()
 context = assembler.assemble(session_id, query="What am I building?")
-print(context)   # correctly recalls the rover, days or months later
+print(context)   # inspect the assembled evidence for this session
 ```
 
-Or connect any MCP-compatible agent (Claude Desktop, your own LangGraph pipeline) directly. See [`mcp_server/`](mcp_server/) for the 6 exposed tools across both supported transports.
+Or connect any MCP-compatible agent (Claude Desktop, your own LangGraph pipeline) directly. See [`mcp_server/`](mcp_server/) for the seven exposed tools across both supported transports.
 
 ---
 
@@ -167,6 +173,9 @@ agentmem_os/
 │   ├── adapters/               #   Real adapters: Mem0, Graphiti, Letta, LangMem
 │   ├── qa_accuracy_eval.py     #   The LongMemEval harness (preflights, provenance)
 │   ├── mfp_eval.py             #   Multi-agent federation eval, real code paths
+│   ├── english_event_writer/   #   Event detection and identity experiments
+│   ├── english_calendar_operation/ # Calendar operation classification
+│   ├── sarvam_native_controls/ #   Workflow and receipt controls
 │   └── cross_lingual_kg_eval.py #  Cross-lingual entity resolution, measured
 ├── cache/                      # Tier 1: Redis working memory
 ├── cli/                        # Typer CLI
@@ -178,7 +187,7 @@ agentmem_os/
 │   ├── consolidation_v2.py     # Extraction + validators + supersession pipeline
 │   ├── context_assembler.py    # Budget-bounded retrieval across all tiers
 │   └── profile_extractor.py    # Stable-attribute projection from facts
-├── mcp_server/                  # MCP server: 6 tools, 2 transports
+├── mcp_server/                  # MCP server: 7 tools, 2 transports
 ├── memory/
 │   └── conflict_detector.py     # Zero-LLM-call contradiction detection
 ├── storage/
@@ -190,11 +199,13 @@ agentmem_os/
 
 ## Configuration
 
+Local-only example for the model settings in `config.yaml`. Keep the existing storage section and configure its paths for your machine.
+
 ```yaml
 # config.yaml
 models:
   default_model: "ollama/llama3.1"        # fully local, no API key
-  fallback_model: "anthropic/claude-haiku-4-5-20251001"
+  fallback_model: "ollama/llama3.1"
   compression_threshold: 0.70              # trigger consolidation at 70% context
 ```
 
@@ -216,7 +227,9 @@ Cross-lingual entity aliasing (optional: `pip install -e ".[multilingual]"`):
 
 ## Research
 
-The Memory Federation Protocol (dynamic EMA trust and confidence-decayed parent-child forking) is the subject of an in-progress paper targeting [AAMAS 2027](https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/). Everything the paper claims traces to a committed script, a raw result file, and a fixed seed in this repository. Nothing is asserted without a reproducible number behind it.
+The next English question is whether listing the qualifying items with short source quotations helps a fixed reader count correctly across conversations. The multilingual track asks how to distinguish a request, a confirmed state and an operation receipt. Both need fresh controlled comparisons. The [Memory Federation Protocol](agents/memory_federation.py) is a separate line of work.
+
+Check the latest public aggregates offline with `python3 tests/test_research_snapshots.py`. See the [guide](docs/PROJECT_GUIDE.md) for what these checks cover.
 
 ---
 
