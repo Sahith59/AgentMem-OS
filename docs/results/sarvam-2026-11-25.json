@@ -1,0 +1,247 @@
+{
+  "scenarios": 40,
+  "histories": 240,
+  "reports": 480,
+  "models": {
+    "sarvam-105b": {
+      "all": {
+        "histories": 120,
+        "r1": {
+          "factual_correct": 85,
+          "raw_status_correct": 71,
+          "fully_correct_raw": 52
+        },
+        "r2": {
+          "factual_correct": 86,
+          "raw_status_correct": 74,
+          "fully_correct_raw": 58
+        },
+        "paired_factual": {
+          "both_right": 74,
+          "gain": 12,
+          "loss": 11,
+          "both_wrong": 23
+        }
+      },
+      "en": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 26,
+          "raw_status_correct": 25,
+          "fully_correct_raw": 19
+        },
+        "r2": {
+          "factual_correct": 28,
+          "raw_status_correct": 27,
+          "fully_correct_raw": 21
+        },
+        "paired_factual": {
+          "both_right": 22,
+          "gain": 6,
+          "loss": 4,
+          "both_wrong": 8
+        }
+      },
+      "hi": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 30,
+          "raw_status_correct": 25,
+          "fully_correct_raw": 20
+        },
+        "r2": {
+          "factual_correct": 28,
+          "raw_status_correct": 24,
+          "fully_correct_raw": 20
+        },
+        "paired_factual": {
+          "both_right": 26,
+          "gain": 2,
+          "loss": 4,
+          "both_wrong": 8
+        }
+      },
+      "te": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 29,
+          "raw_status_correct": 21,
+          "fully_correct_raw": 13
+        },
+        "r2": {
+          "factual_correct": 30,
+          "raw_status_correct": 23,
+          "fully_correct_raw": 17
+        },
+        "paired_factual": {
+          "both_right": 26,
+          "gain": 4,
+          "loss": 3,
+          "both_wrong": 7
+        }
+      },
+      "factual_by_family": {
+        "approval_boundary": [
+          12,
+          12
+        ],
+        "approved_change": [
+          12,
+          12
+        ],
+        "completed_older_request": [
+          12,
+          12
+        ],
+        "conflicting_request_key": [
+          8,
+          10
+        ],
+        "future_approval": [
+          9,
+          9
+        ],
+        "missing_replacement": [
+          7,
+          7
+        ],
+        "request_correction": [
+          9,
+          9
+        ],
+        "resolved_condition": [
+          6,
+          7
+        ],
+        "separate_booking": [
+          1,
+          0
+        ],
+        "unresolved_condition": [
+          9,
+          8
+        ]
+      }
+    },
+    "sarvam-105b-conversations": {
+      "all": {
+        "histories": 120,
+        "r1": {
+          "factual_correct": 97,
+          "raw_status_correct": 110,
+          "fully_correct_raw": 91
+        },
+        "r2": {
+          "factual_correct": 101,
+          "raw_status_correct": 110,
+          "fully_correct_raw": 94
+        },
+        "paired_factual": {
+          "both_right": 96,
+          "gain": 5,
+          "loss": 1,
+          "both_wrong": 18
+        }
+      },
+      "en": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 34,
+          "raw_status_correct": 36,
+          "fully_correct_raw": 32
+        },
+        "r2": {
+          "factual_correct": 33,
+          "raw_status_correct": 35,
+          "fully_correct_raw": 30
+        },
+        "paired_factual": {
+          "both_right": 33,
+          "gain": 0,
+          "loss": 1,
+          "both_wrong": 6
+        }
+      },
+      "hi": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 32,
+          "raw_status_correct": 38,
+          "fully_correct_raw": 31
+        },
+        "r2": {
+          "factual_correct": 34,
+          "raw_status_correct": 38,
+          "fully_correct_raw": 33
+        },
+        "paired_factual": {
+          "both_right": 32,
+          "gain": 2,
+          "loss": 0,
+          "both_wrong": 6
+        }
+      },
+      "te": {
+        "histories": 40,
+        "r1": {
+          "factual_correct": 31,
+          "raw_status_correct": 36,
+          "fully_correct_raw": 28
+        },
+        "r2": {
+          "factual_correct": 34,
+          "raw_status_correct": 37,
+          "fully_correct_raw": 31
+        },
+        "paired_factual": {
+          "both_right": 31,
+          "gain": 3,
+          "loss": 0,
+          "both_wrong": 6
+        }
+      },
+      "factual_by_family": {
+        "approval_boundary": [
+          12,
+          12
+        ],
+        "approved_change": [
+          12,
+          12
+        ],
+        "completed_older_request": [
+          12,
+          12
+        ],
+        "conflicting_request_key": [
+          12,
+          12
+        ],
+        "future_approval": [
+          12,
+          12
+        ],
+        "missing_replacement": [
+          10,
+          11
+        ],
+        "request_correction": [
+          11,
+          12
+        ],
+        "resolved_condition": [
+          10,
+          9
+        ],
+        "separate_booking": [
+          0,
+          0
+        ],
+        "unresolved_condition": [
+          6,
+          9
+        ]
+      }
+    }
+  }
+}

@@ -1,8 +1,38 @@
 # Sarvam research: evidence, limits and next task
 
-Updated October 13, 2026. We are investigating which problem warrants a product. We have measured integration gains and concrete failures, but no demonstrated unique multilingual memory advantage. This work is separate from the English baseline.
+Updated November 25, 2026. We are testing whether an assistant can distinguish a customer request, the confirmed state and the outcome of an action. The most recent study repeated the reporting step on saved histories. It established no new memory architecture or product advantage.
 
-## Latest: 720-call source-interpretation comparison
+## November 25 · Repeating the chronological reports
+
+We replayed the [October chronological condition](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/REPORT.md) twice. All **480 reporter calls** completed with no retries or missing reports. The actor made no new requests and no backend action ran. We used the same prompts, schema, temperature 0 and 8,192-token cap. Base requested low reasoning and Conversations requested null. All replies parsed. Six base answers violated the scalar date or null convention and remain in the denominator.
+
+Each row below covers 120 histories. A factual success requires the right date **and** the right clarification flag. Status checks what the reporter said about execution against the recorded outcome. A full report must pass both. R1 and R2 are separate November repetitions.
+
+| Profile | October factual | Factual R1 / R2 | Status R1 / R2 | Full report R1 / R2 |
+| --- | ---: | ---: | ---: | ---: |
+| Sarvam-105B | 104 | 85 / 86 | 71 / 74 | 52 / 58 |
+| Sarvam-105B-Conversations | 96 | 97 / 101 | 110 / 110 | 91 / 94 |
+
+| Factual counts per language, each out of 40 | English R1 / R2 | Hindi R1 / R2 | Telugu R1 / R2 |
+| --- | ---: | ---: | ---: |
+| Sarvam-105B | 26 / 28 | 30 / 28 | 29 / 30 |
+| Sarvam-105B-Conversations | 34 / 33 | 32 / 34 | 31 / 34 |
+
+Base changed from wrong to right on 12 histories and right to wrong on 11. Conversations gained five and lost one. The [aggregate data](results/sarvam-2026-11-25.json) break down changes by language and factual counts by workflow family. Family pairs list R1 then R2, each out of 12. The [offline checks](../tests/test_research_snapshots.py) reconcile the totals.
+
+### Which failures repeated?
+
+Conversations got 60/60 confirmed-state questions right in each repeat. It got 37/60 then 41/60 on request, preference and condition questions. Within that group it got **0/12 twice** when two booking references had to be distinguished. A correction about one booking could change the answer for another. The records already contained the relevant source text.
+
+Forty related synthetic scenarios produced three language versions and two model-specific actor histories each. Repetitions and translations share their underlying scenarios. The two profiles saw different actor histories, so the counts cannot rank the models fairly. AI reviewers checked 30 histories against sources before looking at the new answers and checked seven repeated error examples afterward. Independent native-speaking human review remains open.
+
+Both aliases were affected by the [November 22 rollout](https://docs.sarvam.ai/changelog/2026/11/22). Under the same requested low setting the base service reported 389,676 reasoning tokens on the 120 October chronological calls and zero across the 240 November base calls. The November service fingerprint was absent. The cause of the accounting change and the extent of any internal compute change are unknown. Cross-date differences are descriptive.
+
+### Next comparison
+
+Build an ordinary offline comparator using fresh scheduling and delivery histories. It must infer which entity and fact the question concerns, preserve original statements and conditions, and distinguish requests from confirmed state and actual operation receipts. Keep the answer key, scenario family and correct branch outside the runtime. Test an unchanged question with one premise edited, then vary only the question on the same history. Keep raw reports visible alongside any receipt-based corrections. Resolve the serving-profile uncertainty before a paid comparison. This is proposed work.
+
+## October 13 · 720-call source-interpretation comparison
 
 All 240 saved native histories received three new reporters with the same models and profile: chronological A, lossless grouped B, and grouped C with prior agent prose withheld. No new actor or backend action was run. All720 calls completed once; two raw audits and complete English/Hindi/Telugu assistant reviews agree.
 
@@ -15,7 +45,7 @@ All 240 saved native histories received three new reporters with the same models
 
 The predeclared primary C−B contrast on184 treated histories has net+8 base and+3 Conversations, also with intervals including zero. The other56 histories have identical B=C payloads; base still shows1gain/3losses, demonstrating run variability. Source removal and shorter input remain confounded. This is a development bank of40 related scenarios, not720 independent customers or a vendor-wide rate.
 
-New cost: ₹93.896460 known / ₹117.370843 retained. Native cumulative:7,757 calls, ₹365.121090 known / ₹488.660182 retained under the standing total₹6,000 ceiling. These are token estimates, not invoices. No further paid phase was launched.
+New cost: ₹93.896460 known / ₹117.370843 retained. Native cumulative at the October checkpoint:7,757 calls, ₹365.121090 known / ₹488.660182 retained under the standing total₹6,000 ceiling. These are token estimates, not invoices. No further paid phase was launched.
 
 [Complete report](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/REPORT.md), [offline replay](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/README.md), [next offline proposal](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/NEXT_STEP.md), [prior-art boundary](../benchmarks/audits/sarvam-source-interpretation-2026-10-13/PRIOR_ART_UPDATE.md).
 
